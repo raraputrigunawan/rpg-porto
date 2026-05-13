@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG | Visual Designer & Video Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-green: #10b981;
+            --primary-yellow: #f59e0b;
+            --bg-main: #ffffff;
+            --bg-sub: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .clean-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .clean-card:hover {
+            border-color: transparent;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            transform: translateY(-4px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blob {
+            position: absolute;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.15;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-600">
+
+    <nav class="fixed top-0 w-full z-50 p-6">
+        <div class="max-w-6xl mx-auto bg-white/80 backdrop-blur-md border border-slate-100 rounded-2xl px-8 py-4 flex justify-between items-center shadow-sm">
+            <div class="font-heading font-extrabold text-2xl tracking-tighter uppercase italic">
+                R<span class="text-blue-500">P</span><span class="text-yellow-500">G</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <a href="#beranda" class="hover:text-blue-500 transition">Home</a>
+                <a href="#tentang" class="hover:text-green-500 transition">About</a>
+                <a href="#tools" class="hover:text-yellow-500 transition">Tools</a>
+                <a href="#karya" class="hover:text-blue-500 transition">Works</a>
+                <a href="#kontak" class="px-4 py-2 bg-slate-900 text-white rounded-full hover:bg-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="min-h-screen flex items-center justify-center pt-20 px-6 relative overflow-hidden">
+        <div class="blob w-96 h-96 bg-blue-400 top-10 -left-20"></div>
+        <div class="blob w-80 h-80 bg-yellow-300 bottom-10 right-0"></div>
+        <div class="blob w-64 h-64 bg-green-400 top-1/2 left-1/3"></div>
+        
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold uppercase tracking-widest border border-blue-100">
+                    Visual Designer & Video Editor
+                </div>
+                <h1 class="font-heading text-6xl md:text-8xl font-black leading-none tracking-tighter text-slate-900 uppercase italic">
+                    Purely <br><span class="text-blue-500">Creative</span> <br><span class="text-green-500">Visuals</span>.
+                </h1>
+                <p class="text-slate-500 text-lg md:text-xl leading-relaxed max-w-lg mx-auto lg:mx-0">
+                    Mewujudkan ide menjadi narasi visual yang kuat dengan sentuhan warna dan teknologi terkini.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                    <a href="#karya" class="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold transition hover:bg-blue-600 shadow-xl shadow-blue-200">
+                        Explore Works
+                    </a>
+                    <a href="#tentang" class="px-8 py-4 bg-white border border-slate-200 text-slate-700 rounded-2xl font-bold transition hover:bg-slate-50">
+                        About Me
+                    </a>
+                </div>
+            </div>
+            <div class="hidden lg:block relative reveal">
+                <div class="p-4 bg-white rounded-[3rem] shadow-2xl border border-slate-100 -rotate-2 hover:rotate-0 transition-transform duration-700">
+                    <img src="https://placehold.co/600x700/f8fafc/3b82f6?text=RPG+STUDIO" alt="RPG Identity" class="rounded-[2.5rem] w-full object-cover">
+                </div>
+                <div class="absolute -top-6 -right-6 w-20 h-20 bg-yellow-400 rounded-full flex items-center justify-center font-black text-white text-xs rotate-12 shadow-lg">NEW ERA</div>
+                <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white shadow-lg -rotate-12">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto text-center space-y-10">
+            <div class="space-y-4 reveal">
+                <h2 class="font-heading text-4xl md:text-5xl font-extrabold tracking-tight italic uppercase text-slate-900">Tentang <span class="text-green-500">Saya</span></h2>
+                <div class="w-16 h-1.5 bg-yellow-400 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="bg-white p-10 md:p-14 rounded-[3rem] shadow-sm border border-slate-200 space-y-6 text-slate-600 text-lg leading-relaxed text-left reveal">
+                <p>
+                    Kreativitas bagi saya adalah proses mengubah ide sederhana menjadi karya visual yang menarik dan bermakna. Saya memiliki minat besar di bidang desain komunikasi visual, khususnya dalam menciptakan desain yang komunikatif, estetis, dan sesuai dengan kebutuhan brand maupun konten digital.
+                </p>
+                <p>
+                    Saya senang mengeksplorasi berbagai konsep kreatif melalui desain grafis dan editing video, serta terus mengembangkan kemampuan agar dapat menghasilkan karya yang lebih inovatif dan relevan dengan perkembangan visual masa kini. Dalam proses berkarya, saya juga memanfaatkan perkembangan teknologi dan tools berbasis AI untuk mendukung workflow yang lebih efektif dan kreatif.
+                </p>
+                <p>
+                    Selain itu, saya memiliki keinginan untuk terus belajar, menambah pengalaman, dan berkembang di dunia kreatif agar dapat menciptakan karya yang tidak hanya menarik secara visual, tetapi juga memiliki pesan dan dampak yang kuat.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 space-y-4 reveal">
+                <h2 class="font-heading text-4xl font-extrabold tracking-tight italic uppercase">Tools & <span class="text-yellow-500">Tech</span></h2>
+                <p class="text-slate-400 text-[10px] font-bold tracking-[0.4em] uppercase">My Professional Toolkit</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+                <div class="clean-card p-8 text-center group hover:border-blue-500">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900">Illustrator</h3>
+                    <p class="text-blue-500 text-[10px] font-bold uppercase mt-1">Design Grafis</p>
+                </div>
+                <div class="clean-card p-8 text-center group hover:border-green-500">
+                    <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-5.5 9h11L12 2zm-5.5 11l-5.5 9h11l-5.5-9zm11 0l-5.5 9h11l-5.5-9z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900">Canva</h3>
+                    <p class="text-green-500 text-[10px] font-bold uppercase mt-1">Design Grafis</p>
+                </div>
+                <div class="clean-card p-8 text-center group hover:border-yellow-500">
+                    <div class="w-16 h-16 rounded-2xl bg-yellow-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 15l-5-5h10l-5 5z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900">CapCut</h3>
+                    <p class="text-yellow-500 text-[10px] font-bold uppercase mt-1">Editing Video</p>
+                </div>
+                <div class="clean-card p-8 text-center group hover:border-slate-900">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900">AI Tools</h3>
+                    <p class="text-slate-500 text-[10px] font-bold uppercase mt-1">Creative Workflow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="karya" class="py-24 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+                <div class="space-y-2">
+                    <h2 class="font-heading text-5xl font-black tracking-tight italic uppercase text-slate-900">Selected <span class="text-blue-500">Works.</span></h2>
+                    <div class="flex gap-1">
+                        <div class="w-8 h-1 bg-blue-500 rounded-full"></div>
+                        <div class="w-4 h-1 bg-green-500 rounded-full"></div>
+                        <div class="w-2 h-1 bg-yellow-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card: Flyer Webinar -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] bg-slate-200 overflow-hidden">
+                        <img src="Flyer webinar (4).png" alt="Flyer Webinar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-blue-500 text-[9px] font-black uppercase tracking-widest">Graphic Design</span>
+                        <h3 class="text-xl font-bold mt-1">Flyer Webinar</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Desain flyer informatif untuk kegiatan edukasi online dengan layout yang modern dan bersih.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Flyer Hari Zakat -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] bg-slate-200 overflow-hidden">
+                        <img src="POSDIG 2025 (1).png" alt="Flyer Zakat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-green-500 text-[9px] font-black uppercase tracking-widest">Social Project</span>
+                        <h3 class="text-xl font-bold mt-1">Flyer Hari Zakat</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Visualisasi kampanye sosial untuk meningkatkan kesadaran berzakat melalui estetika yang religius.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Flyer Qurban -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] bg-slate-200 overflow-hidden">
+                        <img src="POSDIG 2025 (2).png" alt="Flyer Qurban" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-yellow-500 text-[9px] font-black uppercase tracking-widest">Promotion</span>
+                        <h3 class="text-xl font-bold mt-1">Flyer Qurban</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Media promosi visual untuk layanan qurban digital dengan elemen yang menarik perhatian.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Flyer Wakaf -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] bg-slate-200 overflow-hidden">
+                        <img src="WAKAF.png" alt="Flyer Wakaf" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-blue-500 text-[9px] font-black uppercase tracking-widest">Graphic Design</span>
+                        <h3 class="text-xl font-bold mt-1">Flyer Wakaf</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Desain publikasi untuk program keberlanjutan wakaf dengan pendekatan visual yang informatif.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Featured Video (Wakaf) -->
+                <div class="md:col-span-2 clean-card overflow-hidden group reveal bg-slate-900 border-none">
+                    <div class="aspect-[21/9] relative overflow-hidden">
+                        <img src="https://placehold.co/1200x500/1e293b/ffffff?text=VIDEO+PRODUCTION" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="https://www.instagram.com/reel/DUmLA_jkkXs/" target="_blank" class="w-16 h-16 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition group/play">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-8 bg-white border-t border-slate-100">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 bg-green-500 text-white text-[8px] font-black rounded uppercase tracking-tighter">Featured Video</span>
+                            <span class="text-slate-400 text-[9px] font-bold uppercase tracking-widest">Video Production</span>
+                        </div>
+                        <h3 class="text-2xl font-black italic uppercase text-slate-900">Konten Promosi Wakaf</h3>
+                        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Produksi video pendek dengan teknik editing kreatif untuk meningkatkan engagement pemirsa pada kampanye wakaf digital.</p>
+                    </div>
+                </div>
+
+                <!-- Card: AI Bootcamp Eps 1 -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] relative overflow-hidden bg-yellow-50">
+                        <img src="https://placehold.co/600x800/fef3c7/f59e0b?text=AI+EPS+1" class="w-full h-full object-cover opacity-50">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="https://www.tiktok.com/@dpf.or.id/video/7637404503486057736" target="_blank" class="w-12 h-12 bg-yellow-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-400 transition">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-yellow-600 text-[9px] font-black uppercase tracking-widest">AI Workflow</span>
+                        <h3 class="text-lg font-bold mt-1 italic">AI Bootcamp (Eps 1)</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Eksplorasi penggunaan AI dalam mempercepat workflow desain grafis yang inovatif.</p>
+                    </div>
+                </div>
+
+                <!-- Card: AI Bootcamp Eps 2 -->
+                <div class="clean-card overflow-hidden group reveal">
+                    <div class="aspect-[3/4] relative overflow-hidden bg-blue-50">
+                        <img src="https://placehold.co/600x800/dbeafe/3b82f6?text=AI+EPS+2" class="w-full h-full object-cover opacity-50">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="https://www.tiktok.com/@dpf.or.id/video/7637405201737075976" target="_blank" class="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-blue-400 transition">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-blue-600 text-[9px] font-black uppercase tracking-widest">TikTok Content</span>
+                        <h3 class="text-lg font-bold mt-1 italic">AI Bootcamp (Eps 2)</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">Serial konten edukatif mengenai optimalisasi tools AI untuk produktivitas tim kreatif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-24 px-6 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto text-center space-y-12">
+            <div class="space-y-4 reveal">
+                <h2 class="font-heading text-5xl md:text-6xl font-black tracking-tighter italic uppercase text-slate-900">Start <span class="text-blue-500">Collab</span><span class="text-green-500">oration</span>?</h2>
+                <p class="text-slate-500 text-lg max-w-xl mx-auto">
+                    Siap membantu kebutuhan desain dan video Anda dengan sentuhan kreatif yang unik dan profesional.
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 justify-center reveal">
+                <a href="https://wa.me/6287885822119" target="_blank" class="px-10 py-5 bg-green-500 text-white rounded-2xl font-bold uppercase text-xs tracking-widest hover:bg-green-600 transition shadow-xl shadow-green-100 flex items-center gap-3 group">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    WhatsApp Me
+                </a>
+                <a href="mailto:raraputrigunawan@gmail.com" class="px-10 py-5 bg-yellow-400 text-slate-900 rounded-2xl font-bold uppercase text-xs tracking-widest hover:bg-yellow-500 transition shadow-xl shadow-yellow-100 flex items-center gap-3 group">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    Email Me
+                </a>
+            </div>
+        </div>
+        
+        <footer class="mt-40 pt-12 text-center space-y-4">
+            <div class="font-heading font-black text-2xl tracking-tighter italic opacity-10">RPG STUDIO</div>
+            <p class="text-slate-400 text-[8px] tracking-[0.5em] uppercase font-bold">&copy; 2025 RPG CREATIVE STUDIO. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </section>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
